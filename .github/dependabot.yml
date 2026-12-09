@@ -1,0 +1,20 @@
+version: 2
+# Revisión mensual de librerías e imágenes base. Llegan como PR agrupado;
+# se prueban (staging si existe) y se unen a mano. Nunca se aplican solas.
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      todo:
+        patterns: ["*"]
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      todo:
+        patterns: ["*"]
